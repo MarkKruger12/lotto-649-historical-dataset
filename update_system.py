@@ -4,6 +4,7 @@ Add new draws to the historical dataset
 """
 
 import pandas as pd
+from datetime import datetime
 
 def add_new_draw():
     """Manually add a new draw to the dataset"""
@@ -12,8 +13,18 @@ def add_new_draw():
     print("➕ ADD NEW LOTTO 6/49 DRAW")
     print("=" * 40)
     
-    # Get date
-    date = input("Draw date (e.g., 'November 22, 2025'): ").strip()
+    # Get date (ISO format keeps the file sortable and consistent)
+    while True:
+        date = input("Draw date (YYYY-MM-DD, e.g., '2026-12-16'): ").strip()
+        try:
+            datetime.strptime(date, "%Y-%m-%d")
+        except ValueError:
+            print("Invalid! Use YYYY-MM-DD.")
+            continue
+        if date in df['Date'].values:
+            print("That date is already in the dataset.")
+            continue
+        break
     
     # Get numbers
     numbers = []
